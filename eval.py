@@ -82,7 +82,7 @@ def main():
     detector = Detector(device)
     tracker = Tracker(device)
     embedders = {"plain": (Embedder(device), args.sim_thresh)}
-    methods = args.methods.split(",")
+    methods = [m for m in args.methods.split(",") if m]
     if args.head:
         embedders["head"] = (Embedder(device, head=args.head), args.head_thresh)
         methods.append("head")
