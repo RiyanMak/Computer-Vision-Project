@@ -102,11 +102,11 @@ def main():
             save(rows, vis, fps, os.path.join(args.out, method), clip["clip"])
             results.append(res)
             print(res, flush=True)
-
-    with open(os.path.join(args.out, "results.csv"), "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(results[0]))
-        writer.writeheader()
-        writer.writerows(results)
+            # save after each clip so a dropped runtime keeps results
+            with open(os.path.join(args.out, "results.csv"), "w", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=list(results[0]))
+                writer.writeheader()
+                writer.writerows(results)
 
 
 if __name__ == "__main__":
