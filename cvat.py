@@ -4,6 +4,8 @@ import os
 
 import cv2
 
+from src.clips import add_clip
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -11,6 +13,9 @@ def main():
     parser.add_argument("--clip", required=True)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--label", help="cvat label of the target")
+    parser.add_argument("--category", default="")
+    parser.add_argument("--tags", default="", help="like occlusion;out_of_view;distractor")
+    parser.add_argument("--video", default="", help="video name if several targets share one")
     parser.add_argument("--data", default="data")
     parser.add_argument("--every", type=int, default=5)
     args = parser.parse_args()
@@ -20,7 +25,7 @@ def main():
     # first track is the target
     rows = [r for r in rows if r["track_id"] == rows[0]["track_id"]]
     boxes = {int(r["frame"]): r for r in rows}
-    total = int(cv2.VideoCapture(os.path.join(args.data, args.clip + ".mp4")).get(cv2.CAP_PROP_FRAME_COUNT))
+    total = int(cv2.VideoCapture(os.path.join(args.data, (args.video or args.clip) + ".mp4")).get(cv2.CAP_PROP_FRAME_COUNT))
 
     with open(os.path.join(args.data, args.clip + ".csv"), "w", newline="") as f:
         writer = csv.writer(f)
@@ -35,15 +40,7 @@ def main():
             else:
                 writer.writerow([i] + [round(float(r[k])) for k in ("x1", "y1", "x2", "y2")] + [0])
 
-    path = os.path.join(args.data, "clips.csv")
-    with open(path) as f:
-        clips = list(csv.DictReader(f))
-    clips = [c for c in clips if c["clip"] != args.clip] + [{"clip": args.clip, "prompt": args.prompt}]
-    with open(path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["clip", "prompt"])
-        writer.writeheader()
-        writer.writerows(clips)
-
+    add_clip(args.data, args.clip, args.prompt, args.category, args.tags, args.video)
 
 if __name__ == "__main__":
     main()
