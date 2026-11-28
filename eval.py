@@ -6,6 +6,7 @@ import time
 import torch
 
 from run import save, track
+from src.clips import load_clips
 from src.detect import Detector
 from src.embed import Embedder
 from src.track import Tracker
@@ -29,15 +30,23 @@ def load_gt(path):
 def score(gt, rows, window=30):
     pred = {r[0]: (r[4:] if r[4] != "" else None) for r in rows}
     ious, fp, switches, recovered, events = [], 0, 0, 0, 0
+    after, fp_visible, last_absent = [], 0, None
     on_target, prev_absent = None, False
     for frame, box in gt:
         p = pred[frame]
         o = iou(p, box) if p is not None and box is not None else 0.0
         if box is not None:
             ious.append(o)
+            # frames soon after the target comes back
+            if last_absent is not None and frame - last_absent <= window:
+                after.append(o)
+        else:
+            last_absent = frame
         # box on something that is not the target
         wrong = p is not None and (box is None or o == 0)
         fp += wrong
+        # wrong object while the target is in view
+        fp_visible += wrong and box is not None
         if p is not None:
             if on_target and wrong:
                 switches += 1
@@ -54,6 +63,8 @@ def score(gt, rows, window=30):
         "recovered": f"{recovered}/{events}",
         "id_switches": switches,
         "false_pos": fp,
+        "fp_visible": fp_visible,
+        "iou_after_absent": sum(after) / len(after) if after else "",
     }
 
 
@@ -61,28 +72,32 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data")
     parser.add_argument("--out", default="outputs/eval")
-    parser.add_argument("--head", help="trained appearance head")
+    parser.add_argument("--head", help="trained appearance head, adds the head method")
     parser.add_argument("--sim-thresh", type=float, default=0.85)
+    parser.add_argument("--head-thresh", type=float, default=0.49)
     parser.add_argument("--methods", default="baseline,ours")
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     detector = Detector(device)
     tracker = Tracker(device)
-    embedder = Embedder(device, head=args.head)
+    embedders = {"plain": (Embedder(device), args.sim_thresh)}
+    methods = args.methods.split(",")
+    if args.head:
+        embedders["head"] = (Embedder(device, head=args.head), args.head_thresh)
+        methods.append("head")
 
-    with open(os.path.join(args.data, "clips.csv")) as f:
-        clips = list(csv.DictReader(f))
     results = []
-    for clip in clips:
-        frames, fps = read_frames(os.path.join(args.data, clip["clip"] + ".mp4"))
+    for clip in load_clips(args.data):
+        frames, fps = read_frames(os.path.join(args.data, (clip.get("video") or clip["clip"]) + ".mp4"))
         gt = load_gt(os.path.join(args.data, clip["clip"] + ".csv"))
-        for method in args.methods.split(","):
-            redetect = method != "baseline"
+        for method in methods:
+            embedder, thresh = embedders["head" if method == "head" else "plain"]
             start = time.time()
-            rows, vis = track(frames, clip["prompt"], detector, tracker, embedder, sim_thresh=args.sim_thresh,
-                              redetect=redetect)
-            res = {"clip": clip["clip"], "method": method, "fps": len(frames) / (time.time() - start)}
+            rows, vis = track(frames, clip["prompt"], detector, tracker, embedder, sim_thresh=thresh,
+                              redetect=method != "baseline")
+            res = {"clip": clip["clip"], "category": clip.get("category", ""), "tags": clip.get("tags", ""),
+                   "method": method, "fps": len(frames) / (time.time() - start)}
             res.update(score(gt, rows))
             save(rows, vis, fps, os.path.join(args.out, method), clip["clip"])
             results.append(res)
