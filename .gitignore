@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
-outputs/
-*.mp4
 *.mov
+outputs/eval_smoke/
+outputs/b51/train.pt
+outputs/b51/val.pt
