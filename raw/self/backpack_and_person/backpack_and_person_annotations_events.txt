@@ -1,0 +1,17 @@
+clip: backpack_and_person_annotations
+task size (frames): 163
+
+[backpack] track 0: 28 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  leaves view / track ends: frame 27 (~0.9s)
+
+[red_shirt_person] track 1: 64 rows, outside=1, occluded=64, unscored=0
+  visibility values seen: ['heavy', 'partial']
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 0 (~0.0s)
+  leaves view / track ends: frame 63 (~2.1s)
+
+[red_shirt_person] track 2: 88 rows, outside=0, occluded=0, unscored=0
+  visibility values seen: ['full', 'partial']
+  first visible: frame 75 (~2.5s)

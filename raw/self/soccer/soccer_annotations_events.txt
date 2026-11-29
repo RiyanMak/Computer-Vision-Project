@@ -1,0 +1,15 @@
+clip: soccer_annotations
+task size (frames): 122
+
+[goal_kicker] track 1: 122 rows, outside=0, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+
+[soccer_ball] track 0: 89 rows, outside=1, occluded=44, unscored=0
+  visibility values seen: ['full', 'heavy', 'partial']
+  first visible: frame 33 (~1.1s)
+  occlusion starts: frame 33 (~1.1s)
+  occlusion ends (reappears): frame 39 (~1.3s)
+  occlusion starts: frame 52 (~1.7s)
+  occlusion ends (reappears): frame 90 (~3.0s)
+  leaves view / track ends: frame 121 (~4.0s)

@@ -43,7 +43,9 @@ def track(frames, prompt, detector, tracker, embedder, score_thresh=0.5, area_ju
                 tracker.reset()
                 mask, score = tracker.step(idx, frame, new_box)
                 lost = is_lost(mask, score, 0, score_thresh, area_jump)
-        prev_area = 0 if mask is None else int((mask > 0).sum())
+        # compare against last good mask so a size jump stays lost
+        if not lost:
+            prev_area = int((mask > 0).sum())
         misses = misses + 1 if lost else 0
         if lost:
             mask = None
@@ -75,13 +77,14 @@ def main():
     parser.add_argument("--redetect-every", type=int, default=5)
     parser.add_argument("--no-redetect", action="store_true")
     parser.add_argument("--head", help="trained appearance head")
+    parser.add_argument("--max-side", type=int, default=1280, help="downscale frames larger than this")
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     detector = Detector(device)
     tracker = Tracker(device)
     embedder = Embedder(device, head=args.head)
-    frames, fps = read_frames(args.video)
+    frames, fps = read_frames(args.video, args.max_side)
 
     start = time.time()
     rows, vis = track(frames, args.prompt, detector, tracker, embedder, args.score_thresh,

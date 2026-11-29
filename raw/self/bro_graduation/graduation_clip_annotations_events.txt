@@ -1,0 +1,38 @@
+clip: graduation_clip_annotations
+task size (frames): 351
+
+[distractor_dress] track 2: 351 rows, outside=0, occluded=17, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 333 (~11.1s)
+  occlusion ends (reappears): frame 350 (~11.7s)
+
+[distractor_neighbor] track 1: 204 rows, outside=1, occluded=56, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 0 (~0.0s)
+  occlusion ends (reappears): frame 48 (~1.6s)
+  occlusion starts: frame 196 (~6.5s)
+  leaves view / track ends: frame 203 (~6.8s)
+
+[target] track 0: 351 rows, outside=0, occluded=189, unscored=0
+  visibility values seen: ['full', 'heavy', 'partial']
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 73 (~2.4s)
+  occlusion ends (reappears): frame 98 (~3.3s)
+  occlusion starts: frame 99 (~3.3s)
+  occlusion ends (reappears): frame 118 (~3.9s)
+  occlusion starts: frame 119 (~4.0s)
+  occlusion ends (reappears): frame 129 (~4.3s)
+  occlusion starts: frame 130 (~4.3s)
+  occlusion ends (reappears): frame 131 (~4.4s)
+  occlusion starts: frame 132 (~4.4s)
+  occlusion ends (reappears): frame 134 (~4.5s)
+  occlusion starts: frame 138 (~4.6s)
+  occlusion ends (reappears): frame 162 (~5.4s)
+  occlusion starts: frame 163 (~5.4s)
+  occlusion ends (reappears): frame 164 (~5.5s)
+  occlusion starts: frame 165 (~5.5s)
+  occlusion ends (reappears): frame 168 (~5.6s)
+  occlusion starts: frame 169 (~5.6s)
+  occlusion ends (reappears): frame 273 (~9.1s)

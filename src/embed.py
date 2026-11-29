@@ -21,7 +21,13 @@ class Embedder:
 
     @torch.no_grad()
     def features(self, frame, boxes):
-        crops = [Image.fromarray(frame[int(y1):int(y2), int(x1):int(x2)]) for x1, y1, x2, y2 in boxes]
+        h, w = frame.shape[:2]
+        crops = []
+        for x1, y1, x2, y2 in boxes:
+            # clip to frame, at least 1 px
+            x1, y1 = min(max(int(x1), 0), w - 1), min(max(int(y1), 0), h - 1)
+            x2, y2 = max(min(int(x2), w), x1 + 1), max(min(int(y2), h), y1 + 1)
+            crops.append(Image.fromarray(frame[y1:y2, x1:x2]))
         inputs = self.processor(images=crops, return_tensors="pt").to(self.device)
         feat = self.model.get_image_features(**inputs)
         if not torch.is_tensor(feat):
