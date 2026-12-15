@@ -1,0 +1,25 @@
+clip: badminton_clip_annotations
+task size (frames): 280
+
+[opponent] track 3: 228 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 5 (~0.2s)
+  leaves view / track ends: frame 232 (~7.7s)
+
+[opponent] track 4: 160 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 5 (~0.2s)
+  leaves view / track ends: frame 164 (~5.5s)
+
+[partner] track 2: 253 rows, outside=0, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 5 (~0.2s)
+
+[target] track 0: 212 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 5 (~0.2s)
+  leaves view / track ends: frame 216 (~7.2s)
+
+[target] track 1: 28 rows, outside=0, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 230 (~7.7s)

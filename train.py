@@ -85,6 +85,23 @@ def main():
             best = acc
             torch.save(head.state_dict(), args.out)
     print(f"best val acc {best:.3f} saved {args.out}")
+    head.load_state_dict(torch.load(args.out))
+    head.eval()
+    print(f"head sim thresh {calibrate(head, val, val_clips):.2f}")
+
+
+@torch.no_grad()
+def calibrate(head, data, clips, clip_thresh=0.85):
+    # head threshold that keeps the same share of true matches as clip_thresh on plain clip
+    def pos(h):
+        out = []
+        for tracks in clips:
+            a = embed(h, data["feats"][[t[0] for t in tracks]])
+            b = embed(h, data["feats"][[t[-1] for t in tracks]])
+            out += (a * b).sum(1).tolist()
+        return torch.tensor(out)
+    keep = (pos(None) >= clip_thresh).float().mean().item()
+    return torch.quantile(pos(head), 1 - keep).item()
 
 
 if __name__ == "__main__":

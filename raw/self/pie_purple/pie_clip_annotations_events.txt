@@ -1,0 +1,24 @@
+clip: pie_clip_annotations
+task size (frames): 183
+
+[pie] track 0: 27 rows, outside=1, occluded=2, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 25 (~0.8s)
+  leaves view / track ends: frame 26 (~0.9s)
+
+[student] track 1: 53 rows, outside=1, occluded=10, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  occlusion starts: frame 43 (~1.4s)
+  leaves view / track ends: frame 52 (~1.7s)
+
+[student] track 2: 22 rows, outside=0, occluded=22, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 161 (~5.4s)
+  occlusion starts: frame 161 (~5.4s)
+
+[student] track 3: 15 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 89 (~3.0s)
+  leaves view / track ends: frame 103 (~3.4s)

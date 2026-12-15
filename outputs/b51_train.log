@@ -1,0 +1,40 @@
+val 36/40 2p0_v115_001237_x264.mp4 169 crops
+val 37/40 ft1_v117_002148_x264.mp4 180 crops
+val 38/40 2p1_v166_000627_x264.mp4 133 crops
+val 39/40 ft1_v167_010225_x264.mp4 38 crops
+val 40/40 3p0_v161_000846_x264.mp4 172 crops
+train 120 clips 20640 crops
+val 40 clips 6473 crops
+plain clip val acc 0.197 pos 0.902 neg 0.875
+epoch 1 loss 261.60 val acc 0.250 pos 0.703 neg 0.541
+epoch 2 loss 224.23 val acc 0.238 pos 0.757 neg 0.609
+epoch 3 loss 213.67 val acc 0.268 pos 0.732 neg 0.563
+epoch 4 loss 205.63 val acc 0.273 pos 0.732 neg 0.568
+epoch 5 loss 203.93 val acc 0.262 pos 0.697 neg 0.511
+epoch 6 loss 198.51 val acc 0.258 pos 0.705 neg 0.528
+epoch 7 loss 195.63 val acc 0.263 pos 0.666 neg 0.461
+epoch 8 loss 194.09 val acc 0.275 pos 0.687 neg 0.493
+epoch 9 loss 190.46 val acc 0.260 pos 0.710 neg 0.533
+epoch 10 loss 183.54 val acc 0.260 pos 0.710 neg 0.536
+epoch 11 loss 185.94 val acc 0.274 pos 0.654 neg 0.445
+epoch 12 loss 182.23 val acc 0.268 pos 0.709 neg 0.526
+epoch 13 loss 183.03 val acc 0.277 pos 0.678 neg 0.483
+epoch 14 loss 179.53 val acc 0.267 pos 0.636 neg 0.418
+epoch 15 loss 176.22 val acc 0.276 pos 0.687 neg 0.501
+epoch 16 loss 175.54 val acc 0.270 pos 0.660 neg 0.464
+epoch 17 loss 173.10 val acc 0.273 pos 0.677 neg 0.495
+epoch 18 loss 173.60 val acc 0.272 pos 0.680 neg 0.492
+epoch 19 loss 173.25 val acc 0.273 pos 0.669 neg 0.475
+epoch 20 loss 170.89 val acc 0.257 pos 0.678 neg 0.489
+epoch 21 loss 170.98 val acc 0.277 pos 0.687 neg 0.498
+epoch 22 loss 164.08 val acc 0.275 pos 0.652 neg 0.458
+epoch 23 loss 165.92 val acc 0.276 pos 0.652 neg 0.460
+epoch 24 loss 162.25 val acc 0.281 pos 0.671 neg 0.489
+epoch 25 loss 165.30 val acc 0.276 pos 0.656 neg 0.458
+epoch 26 loss 164.81 val acc 0.280 pos 0.639 neg 0.436
+epoch 27 loss 161.55 val acc 0.277 pos 0.571 neg 0.341
+epoch 28 loss 157.12 val acc 0.283 pos 0.639 neg 0.443
+epoch 29 loss 160.08 val acc 0.266 pos 0.665 neg 0.483
+epoch 30 loss 157.66 val acc 0.275 pos 0.574 neg 0.346
+best val acc 0.283 saved outputs/b51/head.pt
+head sim thresh 0.49

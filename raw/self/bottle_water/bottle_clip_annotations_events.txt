@@ -1,0 +1,32 @@
+clip: bottle_clip_annotations
+task size (frames): 230
+
+[occluder] track 4: 68 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 0 (~0.0s)
+  leaves view / track ends: frame 67 (~2.2s)
+
+[occluder] track 5: 153 rows, outside=0, occluded=0, unscored=0
+  visibility values seen: none (attribute missing?)
+  first visible: frame 77 (~2.6s)
+
+[target] track 0: 69 rows, outside=1, occluded=0, unscored=68
+  visibility values seen: ['heavy', 'partial']
+  first visible: frame 0 (~0.0s)
+  leaves view / track ends: frame 68 (~2.3s)
+  unscored (visible but excluded): 0-67
+
+[target] track 1: 71 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: ['full', 'heavy', 'partial']
+  first visible: frame 79 (~2.6s)
+  leaves view / track ends: frame 149 (~5.0s)
+
+[target] track 2: 43 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: ['full', 'heavy', 'partial']
+  first visible: frame 152 (~5.1s)
+  leaves view / track ends: frame 194 (~6.5s)
+
+[target] track 3: 26 rows, outside=1, occluded=0, unscored=0
+  visibility values seen: ['heavy']
+  first visible: frame 195 (~6.5s)
+  leaves view / track ends: frame 220 (~7.3s)

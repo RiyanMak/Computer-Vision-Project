@@ -17,7 +17,7 @@ embedder = Embedder(device)
 
 
 def run(video, prompt, redetect):
-    frames, fps = read_frames(video)
+    frames, fps = read_frames(video, max_side=1280)
     rows, vis = track(frames, prompt, detector, tracker, embedder, redetect=redetect)
     name = os.path.splitext(os.path.basename(video))[0]
     return save(rows, vis, fps, tempfile.mkdtemp(), name)

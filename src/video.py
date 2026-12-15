@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 
 
-def read_frames(path):
+def read_frames(path, max_side=None):
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     frames = []
@@ -12,6 +12,10 @@ def read_frames(path):
         ok, frame = cap.read()
         if not ok:
             break
+        # shrink big videos so they fit in memory
+        scale = max_side / max(frame.shape[:2]) if max_side else 1
+        if scale < 1:
+            frame = cv2.resize(frame, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
         frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
     cap.release()
     return frames, fps
@@ -27,7 +31,8 @@ def write_video(path, frames, fps):
     for frame in frames:
         proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     proc.stdin.close()
-    proc.wait()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed writing {path}")
 
 
 def draw(frame, mask, box, lost=False):
