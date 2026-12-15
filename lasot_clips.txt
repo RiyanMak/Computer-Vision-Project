@@ -1,0 +1,27 @@
+mouse-1 380 mouse
+cup-1 0 white cup distractor
+bottle-18 440 bottle
+mouse-8 80 mouse
+dog-1 520 dog
+hat-1 1560 black hat
+person-5 2100 boy distractor
+umbrella-9 0 red umbrella distractor
+dog-19 420 large dog distractor
+basketball-6 600 red basketball
+basketball-7 1220 gray basketball
+basketball-11 640 red and black basketball
+bottle-1 2320 bottle
+car-17 1880 black car distractor
+cat-18 1300 white and black cat
+bicycle-18 320 black bicycle
+person-1 1520 man in red
+umbrella-19 2180 blue umbrella distractor
+volleyball-13 1720 yellow volleyball distractor
+guitar-8 620 guitar
+skateboard-8 3400 skateboard
+helmet-5 720 helmet
+rubicCube-6 3860 rubik's cube
+microphone-6 620 microphone
+electricfan-1 160 electric fan
+licenseplate-12 2480 license plate
+hand-15 840 hand distractor
