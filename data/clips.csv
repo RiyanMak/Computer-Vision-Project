@@ -1,10 +1,28 @@
-clip,prompt
-mouse-1,mouse running on the top of a stove
-cup-1,white cup being placed on the desk between a black cup and a white cup
-bottle-18,bottle moving on the ground
-mouse-8,mouse running on the floor
-dog-1,dog chasing after a toy racing car
-hat-1,black hat of a man in gray suit moving randomly
-person-5,boy dancing on the stage among other boys
-umbrella-9,red umbrella waved among other umbrellas by a woman in black
-dog-19,large dog leading a group of dogs swimming in the river
+clip,prompt,category,tags,video
+basketball-6,red basketball,basketball,occlusion,
+basketball-7,gray basketball,basketball,out_of_view,
+basketball-11,red and black basketball,basketball,occlusion,
+mouse-1,mouse,mouse,occlusion;out_of_view,
+cup-1,white cup,cup,distractor,
+bottle-18,bottle,bottle,out_of_view,
+mouse-8,mouse,mouse,occlusion;out_of_view,
+dog-1,dog,dog,occlusion,
+hat-1,black hat,hat,out_of_view,
+person-5,boy,person,occlusion;distractor,
+umbrella-9,red umbrella,umbrella,distractor,
+dog-19,large dog,dog,out_of_view;distractor,
+bottle-1,bottle,bottle,out_of_view,
+car-17,black car,car,occlusion;distractor,
+cat-18,white and black cat,cat,occlusion,
+bicycle-18,black bicycle,bicycle,occlusion,
+person-1,man in red,person,occlusion,
+umbrella-19,blue umbrella,umbrella,occlusion;distractor,
+volleyball-13,yellow volleyball,volleyball,occlusion;out_of_view;distractor,
+guitar-8,guitar,guitar,out_of_view,
+skateboard-8,skateboard,skateboard,occlusion,
+helmet-5,helmet,helmet,out_of_view,
+rubicCube-6,rubik's cube,rubicCube,occlusion,
+microphone-6,microphone,microphone,occlusion;out_of_view,
+electricfan-1,electric fan,electricfan,out_of_view,
+licenseplate-12,license plate,licenseplate,occlusion,
+hand-15,hand,hand,occlusion;out_of_view;distractor,
