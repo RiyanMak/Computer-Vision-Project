@@ -90,3 +90,9 @@ python train.py --data outputs/b51 --out outputs/b51/head.pt
 `train.py` prints val retrieval accuracy (the last crop of each track matched back to the first crop among all tracks in its clip) for plain CLIP and for the head.
 
 Use the head in tracking or eval with `--head outputs/b51/head.pt`. Its similarities are on a different scale than plain CLIP, so set `--sim-thresh` to match. On held-out games 0.49 with the head keeps the same share of true matches as 0.85 with plain CLIP.
+
+## Colab
+
+The GPU runs were done on Colab (T4). `colab/lasot_eval.ipynb` mounts Drive and starts `colab/run.sh` (`prep.py` downloads the 27 clips in `lasot_clips.txt`, then baseline and ours eval) and `colab/b51.sh` (Basketball-51 pseudo tracks, head training, then head eval) in the background, writing logs and results to `MyDrive/cv4391`. `colab/train_head.ipynb` is the head training run with its outputs. Both read a Kaggle token from the Colab secret `KAGGLE_API_TOKEN`.
+
+`thresh.py` finds the head similarity threshold that keeps the same share of true matches on held-out games as 0.85 with plain CLIP.
